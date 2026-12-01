@@ -1,2 +1,23 @@
-# rhythmic-foundation-ui
-Adaptive interactive UI for Rhythmic Foundation — drum-centric creative tool with visuals, genre mutations, and user-adaptive interface. Vite + React + TanStack Router + Nitro.
+# Rhythmic Foundation UI
+
+Adaptive interactive UI implementing the visual concepts and bigger-picture ideas.
+
+## Features
+- User-adaptive interface (preferences for intensity, visual style, and adaptive mode)
+- Responsive grid that changes layout on mobile / tablet / desktop
+- Visual concepts as interactive hero backgrounds
+- Bigger-picture sidebar with expansion directions
+- Built with Vite + React + TanStack Router
+
+## Run
+```bash
+npm install
+npm run dev
+```
+
+## Related
+- Visuals: https://github.com/SalesSquad/rhythmic-foundation-visuals
+- Concept: https://github.com/SalesSquad/rhythmic-foundation
+- App notes: https://github.com/SalesSquad/rhythmic-foundation-app
+
+The UI adapts depending on the user: screen size, chosen vibe, and optional time-of-day darkening.
