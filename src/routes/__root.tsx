@@ -1,9 +1,16 @@
-import { createRootRoute, Outlet } from '@tanstack/react-router'
+import { createRootRoute, Link, Outlet } from '@tanstack/react-router'
+import React from 'react'
 
 export const Route = createRootRoute({
   component: () => (
     <div className="adaptive-grid">
       <aside className="card user-prefs">
+        <h2>Navigation</h2>
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
+          <Link to="/" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Home</Link>
+          <Link to="/explore" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Explore Features</Link>
+        </nav>
+        <hr style={{ margin: '1.5rem 0', opacity: 0.2 }} />
         <h2>Your Vibe</h2>
         <UserPreferences />
       </aside>
@@ -11,13 +18,16 @@ export const Route = createRootRoute({
         <Outlet />
       </main>
       <aside className="card">
-        <h3>Bigger Picture</h3>
-        <ul style={{ marginTop: '1rem', lineHeight: 1.6 }}>
-          <li>Full tracks & genre mutations</li>
-          <li>Live performance concepts</li>
-          <li>Visual / audiovisual projects</li>
-          <li>Sample packs & tools</li>
-          <li>Collaborative challenges</li>
+        <h3>TanStack Router Highlights</h3>
+        <ul style={{ marginTop: '1rem', lineHeight: 1.6, fontSize: '0.9rem' }}>
+          <li>100% type-safe navigation & params</li>
+          <li>JSON-first search params with validation</li>
+          <li>Route loaders + built-in caching</li>
+          <li>File-based routing + auto code splitting</li>
+          <li>Nested layouts & pathless routes</li>
+          <li>Prefetching on intent</li>
+          <li>Inherited context & search</li>
+          <li>SSR-ready (with TanStack Start / Nitro)</li>
         </ul>
       </aside>
     </div>
@@ -32,7 +42,6 @@ function UserPreferences() {
   React.useEffect(() => {
     document.documentElement.style.setProperty('--accent', style === 'cyber' ? '#00f0ff' : style === 'warm' ? '#ffaa00' : '#ff00aa')
     if (adaptive) {
-      // simple adaptive: adjust based on time or intensity
       const hour = new Date().getHours()
       if (hour < 6 || hour > 20) document.documentElement.style.setProperty('--bg', '#050508')
     }
@@ -52,7 +61,7 @@ function UserPreferences() {
         <input type="checkbox" checked={adaptive} onChange={e => setAdaptive(e.target.checked)} /> Adaptive UI
       </label>
       <p style={{ fontSize: '0.8rem', marginTop: '1rem', opacity: 0.7 }}>
-        UI adapts to your preferences, screen size, and (when enabled) time of day.
+        UI adapts to preferences, screen size, and time of day.
       </p>
     </>
   )
