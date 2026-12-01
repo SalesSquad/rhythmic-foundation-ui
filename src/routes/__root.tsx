@@ -8,7 +8,9 @@ export const Route = createRootRoute({
         <h2>Navigation</h2>
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
           <Link to="/" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Home</Link>
-          <Link to="/explore" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Explore Features</Link>
+          <Link to="/explore" preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Explore</Link>
+          <Link to="/lab" preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Lab (Advanced)</Link>
+          <Link to="/error-demo" preload="intent">Error Demo</Link>
         </nav>
         <hr style={{ margin: '1.5rem 0', opacity: 0.2 }} />
         <h2>Your Vibe</h2>
@@ -18,18 +20,30 @@ export const Route = createRootRoute({
         <Outlet />
       </main>
       <aside className="card">
-        <h3>TanStack Router Highlights</h3>
+        <h3>Advanced Features Active</h3>
         <ul style={{ marginTop: '1rem', lineHeight: 1.6, fontSize: '0.9rem' }}>
-          <li>100% type-safe navigation & params</li>
-          <li>JSON-first search params with validation</li>
-          <li>Route loaders + built-in caching</li>
-          <li>File-based routing + auto code splitting</li>
-          <li>Nested layouts & pathless routes</li>
-          <li>Prefetching on intent</li>
-          <li>Inherited context & search</li>
-          <li>SSR-ready (with TanStack Start / Nitro)</li>
+          <li>Error & not-found boundaries</li>
+          <li>Pending components</li>
+          <li>Route context inheritance</li>
+          <li>Search middleware</li>
+          <li>Pathless layouts</li>
+          <li>Prefetch on intent</li>
+          <li>Type-safe everything</li>
         </ul>
       </aside>
+    </div>
+  ),
+  errorComponent: ({ error }) => (
+    <div className="card" style={{ borderColor: '#ff4444' }}>
+      <h2>Root Error Boundary</h2>
+      <p>{error.message}</p>
+    </div>
+  ),
+  notFoundComponent: () => (
+    <div className="card">
+      <h2>404 — Not Found</h2>
+      <p>This route doesn't exist in the Rhythmic Foundation.</p>
+      <Link to="/">Go home</Link>
     </div>
   ),
 })
@@ -60,9 +74,6 @@ function UserPreferences() {
       <label style={{ marginTop: '1rem' }}>
         <input type="checkbox" checked={adaptive} onChange={e => setAdaptive(e.target.checked)} /> Adaptive UI
       </label>
-      <p style={{ fontSize: '0.8rem', marginTop: '1rem', opacity: 0.7 }}>
-        UI adapts to preferences, screen size, and time of day.
-      </p>
     </>
   )
 }
