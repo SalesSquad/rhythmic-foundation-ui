@@ -11,9 +11,9 @@ function Result() {
   return (
     <div className="card">
       <h2>Lab Result</h2>
-      <p>Nested under pathless /lab layout. Search and context inherited.</p>
+      <p>Nested under the /lab layout. Search and context inherited.</p>
       <pre>{JSON.stringify({ search, context }, null, 2)}</pre>
-      <Link to="/lab">← Back to lab</Link>
+      <Link to="/lab" search={search}>← Back to lab</Link>
     </div>
   )
 }

@@ -1,79 +1,17 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import React from 'react'
+import { createFileRoute, Outlet } from '@tanstack/react-router'
+
+const genres = new Set(['cyber', 'warm', 'magenta', 'techno', 'trap'])
 
 export const Route = createFileRoute('/explore')({
-  validateSearch: (search: Record<string, unknown>) => ({
-    genre: (search.genre as string) || 'cyber',
-    intensity: Number(search.intensity ?? 70),
-    view: (search.view as 'grid' | 'list') || 'grid',
-  }),
-  loaderDeps: ({ search }) => ({ genre: search.genre, intensity: search.intensity }),
-  loader: async ({ deps }) => {
-    // Simulate loading adaptive data based on search params
-    await new Promise(r => setTimeout(r, 100))
+  validateSearch: (search: Record<string, unknown>) => {
+    const raw = search.intensity
+    const value = typeof raw === 'number' ? raw :
+      typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : NaN
     return {
-      suggestions: [
-        `Expand ${deps.genre} groove at ${deps.intensity}% intensity`,
-        'Generate genre mutation',
-        'Create visual concept',
-      ],
-      timestamp: new Date().toISOString(),
+      genre: typeof search.genre === 'string' && genres.has(search.genre) ? search.genre : 'cyber',
+      intensity: Number.isFinite(value) ? Math.min(100, Math.max(0, Math.round(value))) : 70,
+      view: search.view === 'list' ? 'list' as const : 'grid' as const,
     }
   },
-  component: Explore,
+  component: Outlet,
 })
-
-function Explore() {
-  const search = Route.useSearch()
-  const data = Route.useLoaderData()
-  const navigate = useNavigate({ from: '/explore' })
-
-  return (
-    <div className="card">
-      <h1>Explore TanStack Router Features</h1>
-      <p>Type-safe search params, loaders, and navigation — all adapted to the user.</p>
-
-      <div style={{ margin: '1.5rem 0' }}>
-        <label>Genre (search param): </label>
-        <select
-          value={search.genre}
-          onChange={(e) =>
-            navigate({ search: (prev) => ({ ...prev, genre: e.target.value }) })
-          }
-        >
-          <option value="cyber">Cyber</option>
-          <option value="warm">Warm</option>
-          <option value="magenta">Magenta</option>
-          <option value="techno">Techno</option>
-          <option value="trap">Trap</option>
-        </select>
-
-        <label style={{ marginLeft: '1rem' }}>Intensity: {search.intensity}</label>
-        <input
-          type="range"
-          min="0"
-          max="100"
-          value={search.intensity}
-          onChange={(e) =>
-            navigate({ search: (prev) => ({ ...prev, intensity: +e.target.value }) })
-          }
-        />
-
-        <label style={{ marginLeft: '1rem' }}>View: </label>
-        <button onClick={() => navigate({ search: (prev) => ({ ...prev, view: search.view === 'grid' ? 'list' : 'grid' }) })}>
-          Switch to {search.view === 'grid' ? 'List' : 'Grid'}
-        </button>
-      </div>
-
-      <h3>Loader Data (cached, depends on search)</h3>
-      <ul>
-        {data.suggestions.map((s, i) => <li key={i}>{s}</li>)}
-      </ul>
-      <p style={{ fontSize: '0.8rem', opacity: 0.7 }}>Loaded at: {data.timestamp}</p>
-
-      <div style={{ marginTop: '2rem' }}>
-        <Link to="/explore/details" search={search}>Go to nested details (inherits search)</Link>
-      </div>
-    </div>
-  )
-}

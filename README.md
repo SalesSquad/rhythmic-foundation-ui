@@ -11,9 +11,12 @@ Adaptive interactive UI implementing the visual concepts and bigger-picture idea
 
 ## Run
 ```bash
-npm install
+npm ci
 npm run dev
 ```
+
+## Verify
+Run `npm run build` to generate routes, bundle the app, and typecheck it. For the browser regressions, install Chromium with `npx playwright install chromium` then run `npm test`. Set `CHROMIUM_PATH` to use an existing compatible Chromium executable. Tests use synthetic URLs and a loopback-only Vite server.
 
 ## Related
 - Visuals: https://github.com/SalesSquad/rhythmic-foundation-visuals

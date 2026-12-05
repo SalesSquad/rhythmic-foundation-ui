@@ -2,23 +2,6 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import React from 'react'
 
 export const Route = createFileRoute('/lab/')({
-  validateSearch: (search: Record<string, unknown>) => {
-    const raw = search as any
-    return {
-      experiment: (raw.experiment as string) || 'groove',
-      speed: Math.max(0, Math.min(200, Number(raw.speed ?? 100))),
-    }
-  },
-  search: {
-    middlewares: [
-      // Search middleware example: clean up / clamp values
-      ({ search, next }) => {
-        const nextSearch = next(search)
-        if (nextSearch.speed > 150) nextSearch.speed = 150
-        return nextSearch
-      },
-    ],
-  },
   loaderDeps: ({ search }) => ({ experiment: search.experiment }),
   loader: async ({ deps }) => {
     await new Promise(r => setTimeout(r, 300)) // simulate
@@ -35,7 +18,7 @@ export const Route = createFileRoute('/lab/')({
   errorComponent: ({ error }) => (
     <div className="card" style={{ borderColor: '#ff4444' }}>
       <h3>Lab Error</h3>
-      <p>{error.message}</p>
+      <p>{error instanceof Error ? error.message : 'Unable to load this page.'}</p>
     </div>
   ),
   component: LabIndex,
@@ -50,7 +33,7 @@ function LabIndex() {
   return (
     <div className="card">
       <h1>Advanced Lab</h1>
-      <p>Demonstrates: search middleware, pendingComponent, errorComponent, route context, loaders.</p>
+      <p>Demonstrates: search validation, pendingComponent, errorComponent, route context, loaders.</p>
 
       <p style={{ margin: '1rem 0', fontSize: '0.9rem' }}>
         Context from parent: labMode={String(context.labMode)}, theme={context.theme}
@@ -71,7 +54,7 @@ function LabIndex() {
         <input
           type="range"
           min="0"
-          max="200"
+          max="150"
           value={search.speed}
           onChange={(e) => navigate({ search: (prev) => ({ ...prev, speed: +e.target.value }) })}
         />

@@ -12,7 +12,7 @@ function Details() {
       <h2>Nested Route — Details</h2>
       <p>This route is nested under /explore. Search params are inherited and still fully typed.</p>
       <pre>{JSON.stringify(search, null, 2)}</pre>
-      <Link to="/explore">← Back to explore</Link>
+      <Link to="/explore" search={search}>← Back to explore</Link>
     </div>
   )
 }

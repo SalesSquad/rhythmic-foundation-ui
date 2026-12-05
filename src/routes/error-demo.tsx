@@ -8,7 +8,7 @@ export const Route = createFileRoute('/error-demo')({
   errorComponent: ({ error, reset }) => (
     <div className="card" style={{ borderColor: '#ff4444' }}>
       <h2>Route Error Boundary</h2>
-      <p>{error.message}</p>
+      <p>{error instanceof Error ? error.message : 'Unable to load this page.'}</p>
       <button onClick={reset} style={{ marginTop: '1rem' }}>Try again</button>
     </div>
   ),
