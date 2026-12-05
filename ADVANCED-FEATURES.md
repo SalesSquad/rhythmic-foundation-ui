@@ -12,16 +12,15 @@ All major advanced capabilities are now demonstrated in this codebase.
 - `pendingComponent` on the Lab route (shows while loader runs)
 
 ### Route Context
-- `beforeLoad` on the pathless `/lab` layout injects context
+- `beforeLoad` on the nested `/lab` layout injects context
 - Child routes read it with `Route.useRouteContext()`
 - Fully typed and inherited
 
-### Search Param Middleware
-- Middleware on `/lab` clamps the `speed` value
-- Runs during search validation/update
+### Shared Search Validation
+- The Lab parent validates experiment and speed for both the index and result routes. Speed is bounded to 0–150.
 
-### Pathless Layouts
-- `/lab.tsx` is a pathless layout (no extra URL segment)
+### Nested Layouts
+- `/lab.tsx` owns the /lab URL segment
 - Wraps `/lab/` and `/lab/result` with shared UI and context
 
 ### Prefetching
@@ -41,7 +40,7 @@ All major advanced capabilities are now demonstrated in this codebase.
 
 ## Try the demos
 - `/explore` — search params + loader
-- `/lab` — middleware, pending, context, pathless layout
+- `/lab` — validated search, pending, context, nested layout
 - `/error-demo` — error boundary
 - Hover nav links to see prefetching
 

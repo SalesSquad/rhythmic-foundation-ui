@@ -8,8 +8,8 @@ export const Route = createRootRoute({
         <h2>Navigation</h2>
         <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '1rem' }}>
           <Link to="/" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Home</Link>
-          <Link to="/explore" preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Explore</Link>
-          <Link to="/lab" preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Lab (Advanced)</Link>
+          <Link to="/explore" search={{ genre: 'cyber', intensity: 70, view: 'grid' }} preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Explore</Link>
+          <Link to="/lab" search={{ experiment: 'groove', speed: 100 }} preload="intent" activeProps={{ style: { fontWeight: 'bold', color: 'var(--accent)' } }}>Lab (Advanced)</Link>
           <Link to="/error-demo" preload="intent">Error Demo</Link>
         </nav>
         <hr style={{ margin: '1.5rem 0', opacity: 0.2 }} />
@@ -25,8 +25,8 @@ export const Route = createRootRoute({
           <li>Error & not-found boundaries</li>
           <li>Pending components</li>
           <li>Route context inheritance</li>
-          <li>Search middleware</li>
-          <li>Pathless layouts</li>
+          <li>Shared search validation</li>
+          <li>Nested layouts</li>
           <li>Prefetch on intent</li>
           <li>Type-safe everything</li>
         </ul>
@@ -36,7 +36,7 @@ export const Route = createRootRoute({
   errorComponent: ({ error }) => (
     <div className="card" style={{ borderColor: '#ff4444' }}>
       <h2>Root Error Boundary</h2>
-      <p>{error.message}</p>
+      <p>{error instanceof Error ? error.message : 'Unable to load this page.'}</p>
     </div>
   ),
   notFoundComponent: () => (
