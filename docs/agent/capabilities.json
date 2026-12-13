@@ -1,0 +1,27 @@
+{
+  "schema": "agents.capabilities/v1",
+  "capabilities": [
+    {
+      "id": "rhythmic-foundation-ui.adaptive-routing",
+      "summary": "Navigate the responsive exploration interface with its preference-based presentation boundaries.",
+      "module": "src/routes/__root.tsx",
+      "operation": "Run the local Vite application and verify route, focus and display state through the existing browser tests.",
+      "evidence": [
+        "tests/explore.spec.mjs"
+      ],
+      "accepts": [],
+      "produces": []
+    },
+    {
+      "id": "rhythmic-foundation-ui.explore-gallery",
+      "summary": "Show the interactive visual-concept gallery and detail navigation in the existing UI.",
+      "module": "src/routes/explore/index.tsx",
+      "operation": "Use the local explore route; static concept imagery is not live image generation.",
+      "evidence": [
+        "tests/explore.spec.mjs"
+      ],
+      "accepts": [],
+      "produces": []
+    }
+  ]
+}
