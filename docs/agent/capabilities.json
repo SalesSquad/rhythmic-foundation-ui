@@ -5,7 +5,7 @@
       "id": "rhythmic-foundation-ui.adaptive-routing",
       "summary": "Navigate the responsive exploration interface with its preference-based presentation boundaries.",
       "module": "src/routes/__root.tsx",
-      "operation": "Run the local Vite application and verify route, focus and display state through the existing browser tests.",
+      "operation": "Run the local Vite application and verify route, focus and display state through the existing browser tests. Command: node --test tests/explore.spec.mjs.",
       "evidence": [
         "tests/explore.spec.mjs"
       ],
@@ -16,7 +16,7 @@
       "id": "rhythmic-foundation-ui.explore-gallery",
       "summary": "Show the interactive visual-concept gallery and detail navigation in the existing UI.",
       "module": "src/routes/explore/index.tsx",
-      "operation": "Use the local explore route; static concept imagery is not live image generation.",
+      "operation": "Use the local explore route; static concept imagery is not live image generation. Command: node --test tests/explore.spec.mjs.",
       "evidence": [
         "tests/explore.spec.mjs"
       ],
